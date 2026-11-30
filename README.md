@@ -9,7 +9,7 @@
 
 <br/>
 
-[![Live Deployment](https://img.shields.io/badge/LIVE%20DEPLOYMENT-VERCEL%20PRODUCTION-00D4FF?style=for-the-badge&logo=vercel&logoColor=black)](https://sunlo-ai-nexora.vercel.app)
+[![Live Deployment](https://img.shields.io/badge/LIVE%20DEPLOYMENT-VERCEL%20PRODUCTION-00D4FF?style=for-the-badge&logo=vercel&logoColor=black)](https://sun-lo-tan.vercel.app)
 [![Team Nexora](https://img.shields.io/badge/TEAM-NEXORA-FFB300?style=for-the-badge&logo=target&logoColor=black)](#)
 [![Docker Hub](https://img.shields.io/badge/DOCKER%20READY-PORT%203000-2E7D32?style=for-the-badge&logo=docker&logoColor=white)](#-quickstart--docker-deployment)
 [![Compliance](https://img.shields.io/badge/WCAG%202.1-AA%20COMPLIANT-238636?style=for-the-badge&logo=w3c&logoColor=white)](#-design-system--accessibility-wcag-aa)
