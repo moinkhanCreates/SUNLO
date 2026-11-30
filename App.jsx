@@ -141,17 +141,99 @@ const KIND_LABELS = {
   number: 'Number'
 };
 
-function SunMarkIcon() {
+function VoiceWaveBrandIcon({ className = 'w-9 h-9' }) {
   return (
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" className="shrink-0">
-      <circle cx="16" cy="16" r="7" fill="#FFB300" />
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" className={`shrink-0 ${className}`}>
+      <rect width="40" height="40" rx="12" fill="#315C4B" />
       <path
-        d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8"
-        stroke="#315C4B"
-        strokeWidth="2.5"
-        strokeLinecap="round"
+        d="M8 20c0-1.1.9-2 2-2s2 .9 2 2v0c0 1.1-.9 2-2 2s-2-.9-2-2zM14 14c0-1.1.9-2 2-2s2 .9 2 2v12c0 1.1-.9 2-2 2s-2-.9-2-2V14zM20 9c0-1.1.9-2 2-2s2 .9 2 2v22c0 1.1-.9 2-2 2s-2-.9-2-2V9zM26 14c0-1.1.9-2 2-2s2 .9 2 2v12c0 1.1-.9 2-2 2s-2-.9-2-2V14zM32 20c0-1.1.9-2 2-2s2 .9 2 2v0c0 1.1-.9 2-2 2s-2-.9-2-2z"
+        fill="#FFB300"
       />
+      <circle cx="20" cy="20" r="3" fill="#FFFFFF" />
     </svg>
+  );
+}
+
+function LiveBackgroundWaves() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return undefined;
+
+    let animId;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const onResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+    window.addEventListener('resize', onResize);
+
+    let step = 0;
+
+    const render = () => {
+      step += 0.015;
+      ctx.clearRect(0, 0, width, height);
+
+      // Wave 1 - Calm Emerald/Teal Voice Wave
+      ctx.beginPath();
+      ctx.moveTo(0, height * 0.25);
+      for (let x = 0; x <= width; x += 15) {
+        const y =
+          height * 0.22 +
+          Math.sin(x * 0.004 + step) * 28 +
+          Math.cos(x * 0.008 + step * 0.7) * 16;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(width, height);
+      ctx.lineTo(0, height);
+      ctx.closePath();
+      const grad1 = ctx.createLinearGradient(0, height * 0.15, 0, height);
+      grad1.addColorStop(0, 'rgba(49, 92, 75, 0.09)');
+      grad1.addColorStop(1, 'rgba(49, 92, 75, 0.02)');
+      ctx.fillStyle = grad1;
+      ctx.fill();
+
+      // Wave 2 - Warm Amber Counter Wave
+      ctx.beginPath();
+      ctx.moveTo(0, height * 0.65);
+      for (let x = 0; x <= width; x += 15) {
+        const y =
+          height * 0.68 +
+          Math.sin(x * 0.005 - step * 1.1) * 32 +
+          Math.cos(x * 0.003 + step * 0.6) * 20;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(width, height);
+      ctx.lineTo(0, height);
+      ctx.closePath();
+      const grad2 = ctx.createLinearGradient(0, height * 0.55, 0, height);
+      grad2.addColorStop(0, 'rgba(255, 179, 0, 0.13)');
+      grad2.addColorStop(1, 'rgba(255, 179, 0, 0.02)');
+      ctx.fillStyle = grad2;
+      ctx.fill();
+
+      animId = requestAnimationFrame(render);
+    };
+
+    render();
+
+    return () => {
+      window.removeEventListener('resize', onResize);
+      cancelAnimationFrame(animId);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none fixed inset-0 z-0 w-full h-full"
+      aria-hidden="true"
+    />
   );
 }
 
@@ -858,6 +940,9 @@ export function SunLoApp() {
 
   return (
     <div className="relative min-h-dvh bg-bg text-text-primary flex flex-col items-center overflow-hidden">
+      {/* Dynamic Voice Waveform Background Animation */}
+      <LiveBackgroundWaves />
+
       {/* Intro Minimal Touch Splash Animation */}
       {showSplash && (
         <div
@@ -865,20 +950,20 @@ export function SunLoApp() {
           aria-hidden="true"
         >
           <div className="sunlo-pop flex flex-col items-center gap-3">
-            <div className="sunlo-hero-pulse rounded-3xl p-5 bg-primary/15 shadow-xl border border-primary/20">
-              <SunMarkIcon />
+            <div className="sunlo-hero-pulse rounded-3xl p-4 bg-primary/15 shadow-2xl border border-primary/25">
+              <VoiceWaveBrandIcon className="w-16 h-16" />
             </div>
-            <div className="text-[42px] font-black tracking-tight text-text-primary">
+            <div className="text-[44px] font-black tracking-tight text-text-primary">
               SunLo
             </div>
             <div className="text-[17px] font-bold text-primary px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 shadow-sm">
-              सुन लो • Voice-First Counter Aid
+              सुन लो • Live Voice-First Counter Aid
             </div>
           </div>
         </div>
       )}
 
-      {/* Visible, high-performance ambient live background - continuous 24/7 on all phones */}
+      {/* Ambient gradient breathing lights */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
         <div className="sunlo-orb-a absolute -top-16 -left-16 w-80 h-80 rounded-full bg-[#315C4B]/20 blur-2xl will-change-transform" />
         <div className="sunlo-orb-b absolute -bottom-16 -right-16 w-88 h-88 rounded-full bg-[#FFB300]/25 blur-2xl will-change-transform" />
@@ -912,7 +997,7 @@ export function SunLoApp() {
               </div>
               <div className="flex items-center gap-3.5">
                 <div className="sunlo-hero-pulse rounded-2xl p-1.5 bg-primary/10">
-                  <SunMarkIcon />
+                  <VoiceWaveBrandIcon className="w-10 h-10" />
                 </div>
                 <h1 className="text-[44px] leading-none font-extrabold tracking-tight text-text-primary">
                   SunLo
