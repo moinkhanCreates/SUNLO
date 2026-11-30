@@ -849,10 +849,29 @@ export function SunLoApp() {
 
   return (
     <div className="relative min-h-dvh bg-bg text-text-primary flex flex-col items-center overflow-hidden">
-      {/* Minimal live ambient background animation */}
+      {/* Intro Minimal Touch Splash Animation */}
+      <div
+        className="sunlo-splash-screen pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center bg-bg"
+        aria-hidden="true"
+      >
+        <div className="sunlo-pop flex flex-col items-center gap-3">
+          <div className="sunlo-hero-pulse rounded-3xl p-4 bg-primary/10 shadow-lg">
+            <SunMarkIcon />
+          </div>
+          <div className="text-[38px] font-extrabold tracking-tight text-text-primary">
+            SunLo
+          </div>
+          <div className="text-[17px] font-semibold text-primary px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20">
+            सुन लो • Voice-First Counter Aid
+          </div>
+        </div>
+      </div>
+
+      {/* Minimal live ambient background animation - continuous 24/7 */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-        <div className="sunlo-orb-a absolute -top-24 -left-20 w-72 h-72 rounded-full bg-primary/10 blur-3xl" />
-        <div className="sunlo-orb-b absolute -bottom-24 -right-20 w-80 h-80 rounded-full bg-status-unconfirmed/15 blur-3xl" />
+        <div className="sunlo-orb-a absolute -top-28 -left-20 w-80 h-80 rounded-full bg-primary/15 blur-3xl" />
+        <div className="sunlo-orb-b absolute -bottom-28 -right-20 w-96 h-96 rounded-full bg-status-unconfirmed/20 blur-3xl" />
+        <div className="sunlo-orb-c absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-primary/10 blur-3xl" />
       </div>
 
       <div className="relative z-10 w-full max-w-[390px] min-h-dvh flex flex-col bg-transparent px-4 py-4">
