@@ -32,7 +32,7 @@ body {
     opacity: 0.85;
   }
   50% {
-    transform: translate3d(30px, -24px, 0) scale(1.12);
+    transform: translate3d(36px, -30px, 0) scale(1.18);
     opacity: 1;
   }
 }
@@ -40,54 +40,52 @@ body {
 @keyframes sunlo-float-b {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.75;
+    opacity: 0.85;
   }
   50% {
-    transform: translate3d(-28px, 26px, 0) scale(1.15);
-    opacity: 0.95;
+    transform: translate3d(-34px, 32px, 0) scale(1.22);
+    opacity: 1;
   }
 }
 
 @keyframes sunlo-float-c {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.5;
+    opacity: 0.65;
   }
   50% {
-    transform: translate3d(16px, 20px, 0) scale(1.1);
-    opacity: 0.8;
+    transform: translate3d(24px, 24px, 0) scale(1.15);
+    opacity: 0.9;
   }
 }
 
 @keyframes sunlo-hero-pulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(49, 92, 75, 0.25);
+    box-shadow: 0 0 0 0 rgba(49, 92, 75, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 14px rgba(49, 92, 75, 0);
+    box-shadow: 0 0 0 16px rgba(49, 92, 75, 0);
   }
 }
 
 @keyframes sunlo-fade-out-splash {
   0% {
     opacity: 1;
-    visibility: visible;
   }
-  80% {
+  75% {
     opacity: 1;
     transform: scale(1);
   }
   100% {
     opacity: 0;
-    transform: scale(1.04);
-    visibility: hidden;
+    transform: scale(1.05);
   }
 }
 
 @keyframes sunlo-pop-in {
   0% {
     opacity: 0;
-    transform: scale(0.92) translateY(8px);
+    transform: scale(0.85) translateY(12px);
   }
   100% {
     opacity: 1;
@@ -96,27 +94,33 @@ body {
 }
 
 .sunlo-orb-a {
-  animation: sunlo-float-a 9s ease-in-out infinite;
+  animation: sunlo-float-a 7s ease-in-out infinite;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .sunlo-orb-b {
-  animation: sunlo-float-b 12s ease-in-out infinite;
+  animation: sunlo-float-b 9s ease-in-out infinite;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .sunlo-orb-c {
-  animation: sunlo-float-c 14s ease-in-out infinite;
+  animation: sunlo-float-c 11s ease-in-out infinite;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .sunlo-hero-pulse {
-  animation: sunlo-hero-pulse 2.8s ease-in-out infinite;
+  animation: sunlo-hero-pulse 2.5s ease-in-out infinite;
 }
 
 .sunlo-splash-screen {
-  animation: sunlo-fade-out-splash 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sunlo-fade-out-splash 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .sunlo-pop {
-  animation: sunlo-pop-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sunlo-pop-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 button:focus-visible,
